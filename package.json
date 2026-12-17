@@ -1,0 +1,14 @@
+{
+  "name": "@cripay/fossbilling-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cripay for FOSSBilling (PHP payment adapter). The scripts run its tests; the adapter has no build step.",
+  "license": "MIT",
+  "scripts": {
+    "test": "php tests/run.php",
+    "lint": "find Cripay tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null",
+    "zip": "./scripts/build-zip.sh",
+    "e2e": "node ../billing-core/tests/with-local-api.mjs node ../billing-core/tests/harness-e2e.mjs fossbilling",
+    "e2e:docker": "node tests/e2e.mjs"
+  }
+}

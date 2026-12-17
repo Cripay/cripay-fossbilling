@@ -1,0 +1,12 @@
+{
+  "manifest_version": 1,
+  "type": "payment-gateway",
+  "id": "cripay",
+  "name": "Cripay",
+  "version": "1.0.0",
+  "description": "Crypto payments (USDT, USDC, Bitcoin) on Cripay's hosted checkout. Invoices are paid only from Cripay's signed webhook. Test mode with the gateway's Test mode switch and a test key.",
+  "author": { "name": "Cripay", "url": "https://cripay.app" },
+  "license": "MIT",
+  "homepage_url": "https://docs.cripay.app/docs/plugins/fossbilling",
+  "requires": { "fossbilling": ">=0.8.9", "php": ">=8.2" }
+}
