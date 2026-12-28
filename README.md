@@ -1,6 +1,6 @@
 # Cripay for FOSSBilling
 
-A payment gateway for the [FOSSBilling](https://fossbilling.org) billing panel: clients pay invoices in crypto on Cripay's hosted checkout, and the invoice is paid only from Cripay's signed webhook, the way FOSSBilling's own gateways pay invoices. Free, MIT licence, packaged for FOSSBilling's extension directory. Merchant docs: [docs.cripay.app/docs/plugins/fossbilling](https://docs.cripay.app/docs/plugins/fossbilling) (source `apps/docs/content/docs/plugins/fossbilling.mdx`); directory steps: [SUBMISSION.md](SUBMISSION.md).
+A crypto payment gateway for the [FOSSBilling](https://fossbilling.org) billing panel: clients pay invoices with USDT, USDC or Bitcoin on Cripay's hosted checkout, and the invoice is paid only from Cripay's signed webhook, the way FOSSBilling's own gateways pay invoices. Free, MIT licence, packaged for FOSSBilling's extension directory. Merchant docs: [docs.cripay.app/docs/plugins/fossbilling](https://docs.cripay.app/docs/plugins/fossbilling) (source `apps/docs/content/docs/plugins/fossbilling.mdx`); directory steps: [SUBMISSION.md](SUBMISSION.md).
 
 ## Install (merchant)
 
