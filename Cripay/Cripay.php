@@ -36,7 +36,7 @@ use Cripay\FOSSBilling\Core\Signature;
  */
 class Payment_Adapter_Cripay implements FOSSBilling\InjectionAwareInterface
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
 
     /** Written in every payment's metadata, so the webhook only acts on payments this panel opened. */
     public const PANEL = 'fossbilling';
@@ -67,7 +67,7 @@ class Payment_Adapter_Cripay implements FOSSBilling\InjectionAwareInterface
             'supports_one_time_payments' => true,
             'supports_subscriptions' => false,
             'description' => 'Crypto payments (USDT, USDC, Bitcoin) on Cripay\'s hosted checkout. An invoice is paid only when Cripay\'s signed webhook confirms the payment. '
-                . 'In Cripay → Developers → Webhooks, add an endpoint with the URL <code>https://your-billing-site/ipn.php?gateway_id=N</code> (N is the number at the end of this page\'s address) and the payment events, in the same mode as the key, and paste its secret below. '
+                . 'In Cripay → Developers → Webhooks, add the address <code>https://your-billing-site/ipn.php?gateway_id=N</code> (N is the number at the end of this page\'s address) and the payment events, in the same mode as the key, and paste its secret below. '
                 . 'Turn on <strong>Test mode</strong> to use the test key: payments are then paid by Cripay\'s simulator and no real money moves.',
             'logo' => [
                 'logo' => 'Cripay/cripay.png',
@@ -78,7 +78,7 @@ class Payment_Adapter_Cripay implements FOSSBilling\InjectionAwareInterface
                 'api_key' => [
                     'password', [
                         'label' => 'Live API key (cpr_live_…)',
-                        'description' => 'From your Cripay console → Developers → API keys, with the mode on Live.',
+                        'description' => 'From your Cripay console → Developers → Keys → New live key, with the mode on Live.',
                         'required_when' => ['enabled' => true, 'test_mode' => false],
                         'secret' => true,
                     ],
@@ -120,7 +120,7 @@ class Payment_Adapter_Cripay implements FOSSBilling\InjectionAwareInterface
                 'payment_window' => [
                     'text', [
                         'label' => 'Payment window in minutes (optional, default 60)',
-                        'description' => 'How long the customer has to send the payment, 5 to 2880. A transfer that arrives up to 24 hours late still pays the invoice.',
+                        'description' => 'How long the customer has to send the payment, 5 to 2880. A transfer that arrives up to an hour late, or up to 24 hours late on Bitcoin, still pays the invoice.',
                     ],
                 ],
                 'api_url' => [
@@ -491,7 +491,7 @@ class Payment_Adapter_Cripay implements FOSSBilling\InjectionAwareInterface
     {
         return match ($code) {
             'fee_credit_exhausted', 'fee_credit_insufficient' => $code . ': top up your fee credit in the Cripay console',
-            'no_payout_address', 'evm_network_unavailable' => $code . ': add a payout wallet in the Cripay console (Profile → Payout wallets)',
+            'no_payout_address', 'evm_network_unavailable' => $code . ': add the wallet where you get paid on that network in the Cripay console (Where you receive; in an older console, Settings → Payout wallets)',
             'network_unavailable' => $code . ': every network you accept is paused right now; accept another one',
             'unsupported_currency' => $code . ': Cripay does not price payments in this currency yet',
             'invalid_api_key', 'unauthorized', 'forbidden' => $code . ': the API key was rejected',

@@ -1,6 +1,6 @@
 {
   "name": "@cripay/fossbilling-gateway",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Cripay for FOSSBilling (PHP payment adapter). The scripts run its tests; the adapter has no build step.",
   "license": "MIT",

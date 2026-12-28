@@ -56,7 +56,7 @@ final class Notes
             case 'underpaid':
                 return sprintf('Cripay payment %s: less than the full amount arrived. The invoice stays unpaid; the checkout shows the customer what is missing, and the invoice is paid when the rest arrives.', $id);
             case 'expired':
-                return sprintf('Cripay payment %s expired with nothing received. The invoice stays unpaid; a transfer that still arrives within 24 hours pays it.', $id);
+                return sprintf('Cripay payment %s expired with nothing received. The invoice stays unpaid; a transfer that still arrives within an hour, or within 24 hours on Bitcoin, pays it.', $id);
             case 'failed':
                 return sprintf('Cripay payment %s failed: the transaction did not go through. The invoice stays unpaid; the customer can pay again.', $id);
             case 'ended_partly_paid':

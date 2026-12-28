@@ -4,11 +4,11 @@ A payment gateway for the [FOSSBilling](https://fossbilling.org) billing panel: 
 
 ## Install (merchant)
 
-1. Get a test key in the Cripay console: **Developers → API keys → New**, mode **Test**.
+1. Get a test key in the Cripay console: **Developers → Keys → New test key**, mode **Test**.
 2. Extract `cripay-fossbilling.zip` into `library/Payment/Adapter/Cripay/`.
 3. **System → Payment gateways → New payment gateway → Cripay**: install it; the number at the end of its page's address is the gateway id.
-4. In Cripay: **Developers → Webhooks → New** with `https://your-site/ipn.php?gateway_id=N` and the payment events.
-5. Paste the test key and the endpoint's `whsec_…` secret, turn on **Test mode** and **Enabled**, allow one-time payments. Pay an invoice as a test client and use the checkout's simulator. For real payments: a payout wallet in Cripay, the live key and secret, Test mode off.
+4. In Cripay: open **Developers → Webhooks** and add the address `https://your-site/ipn.php?gateway_id=N` with the payment events.
+5. Paste the test key and the endpoint's `whsec_…` secret, turn on **Test mode** and **Enabled**, allow one-time payments. Pay an invoice as a test client and use the checkout's simulator. For real payments: the wallet where you receive in Cripay, the live key and secret, Test mode off.
 
 ## Screenshots
 
